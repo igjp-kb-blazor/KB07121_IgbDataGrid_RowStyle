@@ -1,0 +1,60 @@
+﻿@page "/"
+
+@using IgniteUI.Blazor.Controls
+@inject IIgniteUIBlazor IgniteUIBlazor;
+
+@code {
+    private List<SaleInfo> DataSource;
+    private Random Rand = new Random();
+    public DataGrid DataGridRef;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        DataGridModule.Register(IgniteUIBlazor);
+        GenerateData();
+    }
+
+    public void GenerateData()
+    {
+        var sales = new List<SaleInfo>();
+
+        for (var i = 0; i < 100; i++)
+        {
+            var item = new SaleInfo()
+            {
+                OrderDate = DateTime.Today.AddDays(i),
+                ProductID = 1001 + i,
+                ProductName = "Item" + i,
+                Price = 100 * i
+            };
+            sales.Add(item);
+        }
+
+        this.DataSource = sales;
+    }
+
+    public class SaleInfo
+    {
+        public string ProductName { get; set; }
+        public DateTime OrderDate { get; set; }
+        public double ProductID { get; set; }
+        public double Price { get; set; }
+        public string MyData { get; set; }
+    }
+
+}
+
+<DataGrid Height="100%"
+          Width="100%"
+          @ref="DataGridRef"
+          DataSource="DataSource"
+          AutoGenerateColumns="false">
+    <NumericColumn Field="ProductID" HeaderText="Product ID" DataBoundScript="onColumnDataBound" />
+    <TextColumn Field="ProductName" HeaderText="Product Name" DataBoundScript="onColumnDataBound" />
+    <NumericColumn Field="Price" HeaderText="Price" DataBoundScript="onColumnDataBound" />
+    <DateTimeColumn Field="OrderDate" HeaderText="Order Date" DataBoundScript="onColumnDataBound" />
+</DataGrid>
+
+
+
